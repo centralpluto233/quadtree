@@ -1,0 +1,2 @@
+add_executable(quadtree_tests test_aabb.cpp test_quadtree.cpp)
+target_link_libraries(quadtree_tests PRIVATE quadtree)
