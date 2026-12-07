@@ -52,6 +52,13 @@ public:
     const_iterator begin() const { return entries_.begin(); }
     const_iterator end() const { return entries_.end(); }
 
+    std::vector<AxisAlignedBoundingBox> regions() const
+    {
+        std::vector<AxisAlignedBoundingBox> out;
+        collect_regions(*root_, out);
+        return out;
+    }
+
 private:
     struct Node
     {
@@ -131,5 +138,16 @@ private:
             for (const auto& child : node.children)
                 query_node(*child, bounds, result);
         }
+    }
+
+    static void collect_regions(const Node& node, std::vector<AxisAlignedBoundingBox>& out)
+    {
+        if (node.is_leaf())
+        {
+            out.push_back(node.bounds);
+            return;
+        }
+        for (const auto& child : node.children)
+            collect_regions(*child, out);
     }
 };
