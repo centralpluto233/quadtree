@@ -55,7 +55,7 @@ public:
     std::vector<AxisAlignedBoundingBox> regions() const
     {
         std::vector<AxisAlignedBoundingBox> out;
-        collect_regions(*root_, out);
+        collect_regions(root_, out);
         return out;
     }
 
@@ -142,8 +142,7 @@ private:
 
     static void collect_regions(const Node& node, std::vector<AxisAlignedBoundingBox>& out)
     {
-        if (node.is_leaf())
-        {
+        if (!is_divided(node)) {
             out.push_back(node.bounds);
             return;
         }

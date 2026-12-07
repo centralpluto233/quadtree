@@ -116,8 +116,8 @@ int main()
             for (const Plane& p : planes)
                 qt.insert(box_of(p), p.id);
             for (const Plane& p : planes)
-                for (const auto& hit : qt.query_region(box_of(p)))
-                    if (hit.meta != p.id)
+                for (const int hit_id : qt.query_region(box_of(p)))
+                    if (hit_id != p.id)
                         colliding.insert(p.id);
             regions = qt.regions();
         }
